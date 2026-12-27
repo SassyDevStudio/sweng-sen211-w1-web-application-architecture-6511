@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEN211 Lab Task Manager</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 650px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+    }
+    input, select, button {
+      padding: 10px;
+      margin: 5px 0;
+    }
+    input { width: 55%; }
+    button { cursor: pointer; }
+    li {
+      padding: 12px;
+      margin: 10px 0;
+      background: #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .completed span {
+      text-decoration: line-through;
+      color: gray;
+    }
+    #error { color: red; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>SEN211 Laboratory Task Manager</h1>
+
+    <form id="taskForm">
+      <input type="text" id="taskInput" placeholder="Enter a task">
+      <button type="submit">Add Task</button>
+      <p id="error" aria-live="polite"></p>
+    </form>
+
+    <label for="filter">Filter tasks:</label>
+    <select id="filter">
+      <option value="all">All</option>
+      <option value="pending">Pending</option>
+      <option value="completed">Completed</option>
+    </select>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
